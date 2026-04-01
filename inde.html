@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Solartec - Solar & Renewable Energy</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --slate-900: #0f1923;
+            --slate-800: #1a2535;
+            --slate-700: #243044;
+            --slate-600: #2e3d54;
+            --slate-500: #3d5068;
+            --slate-400: #6b7f96;
+            --slate-300: #9aafc5;
+            --slate-200: #c8d6e5;
+            --slate-100: #e8f0f8;
+            --accent: #e8a020;
+            --accent-light: #f0b840;
+            --accent-dim: rgba(232, 160, 32, 0.15);
+            --green: #3cb878;
+            --white: #ffffff;
+            --text-muted: #7a92aa;
+        }
+        .wa-float {
+            position: fixed;
+            bottom: 32px;
+            left: 32px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            z-index: 9998;
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.45);
+            transition: all .3s;
+            animation: wa-pulse 2.5s ease infinite;
+        }
+
+        .wa-float:hover {
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 16px 40px rgba(37, 211, 102, 0.6);
+            border-radius: 50%;
+        }
+
+        .wa-float i {
+            color: #fff;
+            font-size: 28px;
+        }
+
+        /* Tooltip on hover */
+        .wa-tooltip {
+            position: absolute;
+            left: 68px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10, 13, 16, 0.92);
+            border: 1px solid rgba(37, 211, 102, 0.35);
+            color: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 9px 16px;
+            border-radius: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .25s, transform .25s;
+            transform: translateY(-50%) translateX(-6px);
+            backdrop-filter: blur(12px);
+        }
+
+        .wa-float:hover .wa-tooltip {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        /* Arrow on tooltip */
+        .wa-tooltip::before {
+            content: '';
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 6px solid transparent;
+            border-right-color: rgba(37, 211, 102, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--slate-900);
+            color: var(--slate-200);
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        /* ─── TOPBAR ─── */
+        .topbar {
+            background: var(--slate-800);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 10px 0;
+        }
+        .topbar-inner {
+            max-width: 1320px;
+            margin: auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .topbar-contact {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--slate-300);
+            flex-wrap: wrap;
+        }
+        .topbar-contact span { display: flex; align-items: center; gap: 7px; }
+        .topbar-contact i { color: var(--accent); font-size: 12px; }
+        .topbar-social { display: flex; gap: 6px; }
+        .topbar-social a {
+            width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--slate-700);
+            color: var(--slate-300);
+            border-radius: 4px;
+            font-size: 12px;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+        .topbar-social a:hover { background: var(--accent); color: var(--white); }
+
+        /* ─── NAVBAR ─── */
+        nav {
+            background: var(--slate-900);
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+        }
+        .nav-inner {
+            max-width: 1320px;
+            margin: auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: var(--accent);
+            border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; color: var(--slate-900);
+        }
+        .logo-text {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .logo-text span { color: var(--accent); }
+        .nav-links {
+            display: flex; align-items: center; gap: 4px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--slate-300);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+            background: var(--accent-dim);
+        }
+        .nav-cta {
+            background: var(--accent);
+            color: var(--slate-900) !important;
+            padding: 10px 22px !important;
+            border-radius: 4px;
+            font-weight: 700 !important;
+        }
+        .nav-cta:hover { background: var(--accent-light) !important; color: var(--slate-900) !important; }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .hamburger:hover { background: var(--slate-800); }
+        .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--slate-900);
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                linear-gradient(135deg, rgba(15,25,35,0.97) 0%, rgba(15,25,35,0.7) 60%, rgba(15,25,35,0.9) 100%),
+                url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1600&q=80') center/cover no-repeat;
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(232,160,32,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(232,160,32,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-accent-line {
+            position: absolute;
+            left: 0; top: 50%;
+            width: 5px; height: 200px;
+            background: var(--accent);
+            transform: translateY(-50%);
+        }
+        .hero-content {
+            position: relative;
+            max-width: 1320px;
+            margin: auto;
+            padding: 60px 24px 60px 60px;
+            z-index: 2;
+            width: 100%;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(232,160,32,0.3);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 2px;
+            margin-bottom: 28px;
+        }
+        .hero-badge::before {
+            content: '';
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            flex-shrink: 0;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 96px);
+            line-height: 0.95;
+            color: var(--white);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--accent);
+            display: block;
+        }
+        .hero-desc {
+            font-size: 16px;
+            color: var(--slate-300);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn-primary-hero {
+            background: var(--accent);
+            color: var(--slate-900);
+            padding: 15px 36px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.25s;
+        }
+        .btn-primary-hero:hover { background: var(--accent-light); transform: translateY(-2px); }
+        .btn-outline-hero {
+            background: transparent;
+            color: var(--white);
+            padding: 15px 36px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 2px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.25s;
+        }
+        .btn-outline-hero:hover { border-color: var(--accent); color: var(--accent); }
+        .hero-stats {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            z-index: 2;
+        }
+        .hero-stat {
+            background: rgba(26,37,53,0.9);
+            border-left: 3px solid var(--accent);
+            padding: 20px 28px;
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-right: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .hero-stat-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .hero-stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--slate-300);
+            margin-top: 4px;
+        }
+
+        /* ─── SECTION COMMON ─── */
+        section { padding: 90px 0; }
+        .container { max-width: 1320px; margin: auto; padding: 0 24px; }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+        .section-label::before {
+            content: '';
+            width: 28px; height: 2px;
+            background: var(--accent);
+        }
+        .section-title {
+            font-size: clamp(28px, 4vw, 52px);
+            line-height: 1.1;
+            color: var(--white);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 520px;
+            line-height: 1.7;
+        }
+
+        /* ─── STATS BAR ─── */
+        .stats-bar {
+            background: var(--slate-800);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .stat-item {
+            padding: 40px 32px;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-item:hover { background: var(--slate-700); }
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: width 0.4s;
+        }
+        .stat-item:hover::after { width: 100%; }
+        .stat-icon {
+            width: 44px; height: 44px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(232,160,32,0.2);
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        .stat-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* ─── ABOUT ─── */
+        .about-section { background: var(--slate-900); padding: 0; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+        .about-img-wrap {
+            position: relative;
+            overflow: hidden;
+            min-height: 520px;
+        }
+        .about-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.75) saturate(0.6);
+            transition: transform 0.6s, filter 0.6s;
+        }
+        .about-img-wrap:hover img { transform: scale(1.04); filter: brightness(0.85) saturate(0.8); }
+        .about-img-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(15,25,35,0.9), transparent);
+            height: 50%;
+        }
+        .about-exp-badge {
+            position: absolute;
+            bottom: 30px; right: 30px;
+            background: var(--accent);
+            color: var(--slate-900);
+            padding: 20px 24px;
+            text-align: center;
+        }
+        .about-exp-badge .num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .about-exp-badge .txt {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .about-content {
+            background: var(--slate-800);
+            padding: 64px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .about-checks { margin: 28px 0; display: flex; flex-direction: column; gap: 14px; }
+        .about-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 15px;
+            color: var(--slate-300);
+        }
+        .about-check i {
+            color: var(--accent);
+            margin-top: 3px;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .btn-accent {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent);
+            color: var(--slate-900);
+            padding: 14px 32px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 2px;
+            border: none;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: all 0.25s;
+        }
+        .btn-accent:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+        /* ─── SERVICES ─── */
+        .services-section { background: var(--slate-900); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-top: 56px;
+        }
+        .service-card {
+            background: var(--slate-800);
+            padding: 40px 36px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 0;
+            background: var(--accent);
+            transition: height 0.4s;
+        }
+        .service-card:hover { background: var(--slate-700); }
+        .service-card:hover::before { height: 100%; }
+        .service-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 64px;
+            font-weight: 800;
+            color: rgba(255,255,255,0.04);
+            position: absolute;
+            top: 20px; right: 24px;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+        .service-card:hover .service-num { color: rgba(232,160,32,0.08); }
+        .service-icon-wrap {
+            width: 52px; height: 52px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(232,160,32,0.2);
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            font-size: 22px;
+            margin-bottom: 24px;
+            transition: background 0.3s;
+        }
+        .service-card:hover .service-icon-wrap {
+            background: var(--accent);
+            color: var(--slate-900);
+        }
+        .service-card h3 {
+            font-size: 22px;
+            color: var(--white);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .service-link {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.2s;
+        }
+        .service-card:hover .service-link { gap: 12px; }
+
+        /* ─── WHY CHOOSE US ─── */
+        .features-section {
+            background: var(--slate-800);
+            position: relative;
+            overflow: hidden;
+        }
+        .features-section::before {
+            content: 'SOLARTEC';
+            position: absolute;
+            right: -40px; top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 160px;
+            font-weight: 800;
+            color: rgba(255,255,255,0.02);
+            letter-spacing: 10px;
+            pointer-events: none;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: center;
+        }
+        .features-img {
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+        .features-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7) saturate(0.5);
+        }
+        .features-content { padding: 64px 56px; }
+        .feature-items { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px; }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .feature-icon-box {
+            width: 48px; height: 48px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(232,160,32,0.2);
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .feature-item h5 {
+            font-size: 16px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .feature-item p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+        /* ─── PROJECTS ─── */
+        .projects-section { background: var(--slate-900); }
+        .projects-filter {
+            display: flex; gap: 4px;
+            margin: 40px 0 36px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 9px 22px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: var(--slate-800);
+            color: var(--slate-300);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: var(--slate-900);
+            border-color: var(--accent);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--slate-800);
+        }
+        .project-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6) saturate(0.5);
+            transition: transform 0.5s, filter 0.5s;
+        }
+        .project-card:hover img { transform: scale(1.08); filter: brightness(0.4) saturate(0.3); }
+        .project-overlay {
+            position: absolute; inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px;
+            background: linear-gradient(to top, rgba(15,25,35,0.95) 0%, transparent 60%);
+            transition: background 0.4s;
+        }
+        .project-card:hover .project-overlay {
+            background: linear-gradient(to top, rgba(15,25,35,0.98) 0%, rgba(15,25,35,0.5) 100%);
+        }
+        .project-cat {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        .project-title {
+            font-size: 18px;
+            color: var(--white);
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+        .project-actions {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .project-card:hover .project-actions { opacity: 1; }
+        .project-action-btn {
+            width: 46px; height: 46px;
+            background: var(--accent);
+            color: var(--slate-900);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 2px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+        .project-action-btn:hover { background: var(--white); }
+
+        /* ─── QUOTE SECTION ─── */
+        .quote-section { background: var(--slate-800); padding: 0; }
+        .quote-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+        .quote-img {
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+        .quote-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: brightness(0.65) saturate(0.5);
+        }
+        .quote-img-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to right, transparent, rgba(26,37,53,0.6));
+        }
+        .quote-content { padding: 64px 56px; }
+        .quote-form { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .form-input, .form-select, .form-textarea {
+            background: var(--slate-900);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 2px;
+            color: var(--white);
+            padding: 14px 18px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 14px;
+            width: 100%;
+            transition: border-color 0.25s;
+            outline: none;
+        }
+        .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--accent);
+        }
+        .form-select option { background: var(--slate-900); }
+        .form-textarea { resize: vertical; min-height: 110px; }
+
+        /* ─── TEAM ─── */
+        .team-section { background: var(--slate-900); }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-top: 56px;
+        }
+        .team-card {
+            background: var(--slate-800);
+            overflow: hidden;
+            position: relative;
+        }
+        .team-img-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+        }
+        .team-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(60%) brightness(0.8);
+            transition: transform 0.5s, filter 0.5s;
+        }
+        .team-card:hover .team-img-wrap img {
+            transform: scale(1.05);
+            filter: grayscale(20%) brightness(0.9);
+        }
+        .team-info {
+            padding: 24px 28px;
+            border-top: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .team-info h4 {
+            font-size: 20px;
+            color: var(--white);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .team-info span { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: 1px; }
+        .team-socials { display: flex; gap: 8px; }
+        .team-socials a {
+            width: 34px; height: 34px;
+            background: var(--slate-700);
+            color: var(--slate-300);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 2px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .team-socials a:hover { background: var(--accent); color: var(--slate-900); }
+
+        /* ─── TESTIMONIALS ─── */
+        .testimonials-section { background: var(--slate-800); }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-top: 56px;
+        }
+        .testimonial-card {
+            background: var(--slate-900);
+            padding: 36px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+        .testimonial-card:hover { background: var(--slate-700); }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px; right: 20px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 140px;
+            font-weight: 800;
+            color: rgba(232,160,32,0.07);
+            line-height: 1;
+        }
+        .stars { color: var(--accent); font-size: 14px; margin-bottom: 18px; letter-spacing: 2px; }
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--slate-300);
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+        .testimonial-author { display: flex; align-items: center; gap: 14px; }
+        .author-avatar {
+            width: 48px; height: 48px;
+            border-radius: 2px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid var(--accent);
+        }
+        .author-avatar img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(50%); }
+        .author-name { font-size: 16px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.5px; }
+        .author-role { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 1px; }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--slate-900);
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .footer-top { padding: 70px 0 50px; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 50px;
+        }
+        .footer-brand .logo { margin-bottom: 18px; }
+        .footer-brand p { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+        .footer-socials { display: flex; gap: 8px; flex-wrap: wrap; }
+        .footer-socials a {
+            width: 38px; height: 38px;
+            background: var(--slate-800);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: var(--slate-300);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 2px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .footer-socials a:hover { background: var(--accent); color: var(--slate-900); border-color: var(--accent); }
+        .footer-heading {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-links a {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .footer-links a::before {
+            content: '';
+            width: 14px; height: 1px;
+            background: var(--slate-600);
+            transition: width 0.2s, background 0.2s;
+        }
+        .footer-links a:hover { color: var(--accent); padding-left: 4px; }
+        .footer-links a:hover::before { width: 20px; background: var(--accent); }
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .footer-contact-item i {
+            color: var(--accent);
+            margin-top: 3px;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .footer-contact-item span { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+        .newsletter-input-wrap { display: flex; margin-top: 0; }
+        .newsletter-input {
+            flex: 1;
+            background: var(--slate-800);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-right: none;
+            border-radius: 2px 0 0 2px;
+            color: var(--white);
+            padding: 12px 16px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 14px;
+            outline: none;
+            min-width: 0;
+        }
+        .newsletter-input::placeholder { color: var(--text-muted); }
+        .newsletter-btn {
+            background: var(--accent);
+            color: var(--slate-900);
+            border: none;
+            padding: 12px 18px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 13px;
+            text-transform: uppercase;
+            border-radius: 0 2px 2px 0;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .newsletter-btn:hover { background: var(--accent-light); }
+        .footer-bottom {
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .footer-bottom a { color: var(--accent); text-decoration: none; }
+
+        /* ─── BACK TO TOP ─── */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px; right: 32px;
+            width: 44px; height: 44px;
+            background: var(--accent);
+            color: var(--slate-900);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 2px;
+            text-decoration: none;
+            font-size: 18px;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+        .back-to-top.visible { opacity: 1; pointer-events: all; }
+        .back-to-top:hover { background: var(--accent-light); transform: translateY(-3px); }
+
+        /* ═══════════════════════════════════════════════
+           RESPONSIVE BREAKPOINTS
+        ═══════════════════════════════════════════════ */
+
+        /* ─── LARGE TABLETS / SMALL LAPTOPS (max 1024px) ─── */
+        @media (max-width: 1024px) {
+            .hero-stats { right: 30px; }
+            .hero-stat { padding: 16px 20px; }
+            .hero-stat-num { font-size: 32px; }
+
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-item:nth-child(2) { border-right: none; }
+            .stat-item:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.06); }
+            .stat-item:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.06); border-right: none; }
+
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+            .features-content { padding: 48px 40px; }
+            .about-content { padding: 48px 40px; }
+            .quote-content { padding: 48px 40px; }
+        }
+
+        /* ─── TABLETS (max 768px) ─── */
+        @media (max-width: 768px) {
+            .topbar { display: none; }
+
+            /* Hamburger */
+            .hamburger { display: flex; }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 70px; left: 0; right: 0;
+                background: var(--slate-800);
+                flex-direction: column;
+                padding: 16px;
+                gap: 4px;
+                border-top: 2px solid var(--accent);
+                z-index: 999;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links li { width: 100%; }
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-radius: 4px;
+                font-size: 14px;
+            }
+            .nav-cta {
+                text-align: center;
+                margin-top: 8px;
+            }
+
+            /* Hero */
+            .hero { min-height: auto; padding: 80px 0 60px; }
+            .hero-accent-line { display: none; }
+            .hero-content { padding: 0 24px; }
+            .hero-stats { display: none; }
+            .hero-badge { font-size: 10px; letter-spacing: 1px; padding: 6px 12px; }
+
+            /* Stats */
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-item { padding: 28px 20px; }
+            .stat-item:nth-child(2) { border-right: none; }
+            .stat-item:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.06); }
+            .stat-item:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.06); border-right: none; }
+
+            /* About */
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img-wrap { min-height: 300px; }
+            .about-content { padding: 40px 28px; }
+            .about-exp-badge { bottom: 20px; right: 20px; padding: 14px 18px; }
+            .about-exp-badge .num { font-size: 36px; }
+
+            /* Services */
+            .services-section { padding: 60px 0; }
+            .services-grid { grid-template-columns: 1fr; margin-top: 36px; }
+            .service-card { padding: 32px 28px; }
+
+            /* Features */
+            .features-grid { grid-template-columns: 1fr; }
+            .features-img { min-height: 250px; order: -1; }
+            .features-content { padding: 40px 28px; }
+            .feature-items { grid-template-columns: 1fr; gap: 20px; }
+            .features-section::before { display: none; }
+
+            /* Projects */
+            .projects-section { padding: 60px 0; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .project-card { aspect-ratio: 16/9; }
+            .project-title { font-size: 15px; }
+            /* Touch: always show overlays */
+            .project-actions { opacity: 1; }
+
+            /* Quote */
+            .quote-grid { grid-template-columns: 1fr; }
+            .quote-img { display: none; }
+            .quote-content { padding: 40px 28px; }
+            .form-row { grid-template-columns: 1fr; }
+
+            /* Team */
+            .team-section { padding: 60px 0; }
+            .team-grid { grid-template-columns: 1fr; margin-top: 36px; }
+            .team-img-wrap { aspect-ratio: 4/3; }
+
+            /* Testimonials */
+            .testimonials-section { padding: 60px 0; }
+            .testimonials-grid { grid-template-columns: 1fr; margin-top: 36px; }
+
+            /* Footer */
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-top { padding: 48px 0 32px; }
+            .footer-bottom { flex-direction: column; text-align: center; gap: 8px; }
+
+            /* Sections */
+            section { padding: 60px 0; }
+            .back-to-top { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 16px; }
+        }
+
+        /* ─── MOBILE (max 480px) ─── */
+        @media (max-width: 480px) {
+            .logo-text { font-size: 20px; }
+            .logo-icon { width: 36px; height: 36px; font-size: 16px; }
+
+            .hero { padding: 60px 0 50px; }
+            .hero-btns { flex-direction: column; gap: 10px; }
+            .btn-primary-hero, .btn-outline-hero { width: 100%; justify-content: center; padding: 14px 24px; }
+
+            .hero-badge { font-size: 9px; }
+
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stat-item { padding: 20px 14px; }
+            .stat-num { font-size: 30px; }
+            .stat-label { font-size: 11px; letter-spacing: 1px; }
+
+            .about-content { padding: 32px 20px; }
+            .features-content { padding: 32px 20px; }
+            .quote-content { padding: 32px 20px; }
+            .testimonial-card { padding: 28px 20px; }
+
+            .team-info { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .team-info h4 { font-size: 18px; }
+
+            .service-card { padding: 28px 20px; }
+            .service-num { font-size: 48px; }
+
+            .projects-filter { gap: 6px; }
+            .filter-btn { padding: 8px 14px; font-size: 12px; letter-spacing: 1px; }
+
+            .container { padding: 0 16px; }
+            .hero-content { padding: 0 16px; }
+
+            .about-exp-badge { bottom: 14px; right: 14px; padding: 10px 14px; }
+            .about-exp-badge .num { font-size: 28px; }
+            .about-exp-badge .txt { font-size: 10px; }
+
+            .footer-grid { gap: 28px; }
+            .newsletter-input-wrap { flex-direction: column; gap: 10px; }
+            .newsletter-input { border-right: 1px solid rgba(255,255,255,0.08); border-radius: 2px; width: 100%; }
+            .newsletter-btn { border-radius: 2px; width: 100%; }
+
+            section { padding: 50px 0; }
+        }
+
+        /* ─── VERY SMALL SCREENS (max 360px) ─── */
+        @media (max-width: 360px) {
+            .logo-text { font-size: 17px; letter-spacing: 1px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .stat-item { border-right: none !important; border-top: 1px solid rgba(255,255,255,0.06); }
+            .stat-item:first-child { border-top: none; }
+            .hero h1 { font-size: 36px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="topbar-contact">
+                <span><i class="fas fa-phone-alt"></i> +92 317 572 2268</span>
+                <span><i class="fas fa-envelope"></i> info@solartec.pk</span>
+                <span><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</span>
+            </div>
+            <div class="topbar-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-solar-panel"></i></div>
+                <span class="logo-text">PakSolar<span>ENERGY</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#quote" class="nav-cta">Get a Quote</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleNav()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-accent-line"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>Pakistan's Leading Solar Company</span>
+            </div>
+            <h1>
+                Power Your Future
+                <em>With Solar Energy</em>
+            </h1>
+            <p class="hero-desc">Industrial-grade solar solutions for commercial & residential sectors. Engineered for Pakistan's energy demands.</p>
+            <div class="hero-btns">
+                <a href="#quote" class="btn-primary-hero">
+                    Get Free Quote <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#services" class="btn-outline-hero">
+                    <i class="fas fa-play-circle"></i> Our Services
+                </a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-num">3,453</div>
+                <div class="hero-stat-label">Happy Clients</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">4,234</div>
+                <div class="hero-stat-label">Projects Done</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">25+</div>
+                <div class="hero-stat-label">Years Experience</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-num">3,453</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-num">4,234</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-award"></i></div>
+                <div class="stat-num">3,123</div>
+                <div class="stat-label">Awards Won</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-hard-hat"></i></div>
+                <div class="stat-num">1,831</div>
+                <div class="stat-label">Expert Engineers</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+        <div class="about-grid">
+            <div class="about-img-wrap">
+                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=900&q=80" alt="About Solartec">
+                <div class="about-img-overlay"></div>
+                <div class="about-exp-badge">
+                    <div class="num">25+</div>
+                    <div class="txt">Years of<br>Experience</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="section-label">About Us</div>
+                <h2 class="section-title">Pakistan's Trusted Solar Energy Partner</h2>
+                <p class="section-sub">We deliver cutting-edge solar and renewable energy systems engineered for durability and maximum output in Pakistan's climate conditions.</p>
+                <div class="about-checks">
+                    <div class="about-check">
+                        <i class="fas fa-caret-right"></i>
+                        <span>Complete commercial & residential solar installations with certified engineers</span>
+                    </div>
+                    <div class="about-check">
+                        <i class="fas fa-caret-right"></i>
+                        <span>Premium-grade solar panels with 25-year performance warranty</span>
+                    </div>
+                    <div class="about-check">
+                        <i class="fas fa-caret-right"></i>
+                        <span>Net metering solutions approved by NEPRA regulations</span>
+                    </div>
+                    <div class="about-check">
+                        <i class="fas fa-caret-right"></i>
+                        <span>24/7 monitoring system with real-time energy analytics</span>
+                    </div>
+                </div>
+                <a href="#" class="btn-accent">Explore More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-label">Our Services</div>
+            <h2 class="section-title">Comprehensive Energy Solutions</h2>
+            <p class="section-sub">From residential rooftop systems to large-scale industrial installations, we deliver end-to-end solar solutions.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-num">01</div>
+                    <div class="service-icon-wrap"><i class="fas fa-solar-panel"></i></div>
+                    <h3>Solar Panels</h3>
+                    <p>High-efficiency monocrystalline and polycrystalline panels optimized for Pakistan's sunlight conditions, backed by a 25-year warranty.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-num">02</div>
+                    <div class="service-icon-wrap"><i class="fas fa-wind"></i></div>
+                    <h3>Wind Turbines</h3>
+                    <p>Industrial wind energy systems engineered for commercial applications, providing reliable power generation in high-wind zones.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-num">03</div>
+                    <div class="service-icon-wrap"><i class="fas fa-water"></i></div>
+                    <h3>Hydropower Plants</h3>
+                    <p>Micro and mini hydro solutions leveraging Pakistan's river resources for clean, continuous electricity generation.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-num">04</div>
+                    <div class="service-icon-wrap"><i class="fas fa-battery-full"></i></div>
+                    <h3>Energy Storage</h3>
+                    <p>Advanced lithium-ion battery storage systems ensuring uninterrupted power supply during load shedding hours.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-num">05</div>
+                    <div class="service-icon-wrap"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Net Metering</h3>
+                    <p>NEPRA-compliant net metering setup allowing you to sell excess solar energy back to the national grid.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-num">06</div>
+                    <div class="service-icon-wrap"><i class="fas fa-tools"></i></div>
+                    <h3>Maintenance & AMC</h3>
+                    <p>Annual Maintenance Contracts with scheduled inspections, panel cleaning, and performance optimization services.</p>
+                    <a href="#" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="features-img">
+                <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=900&q=80" alt="Features">
+            </div>
+            <div class="features-content">
+                <div class="section-label">Why Choose Us</div>
+                <h2 class="section-title">Built For Industrial Reliability</h2>
+                <p class="section-sub">We combine engineering excellence with local expertise to deliver solar systems that perform under Pakistan's demanding conditions.</p>
+                <div class="feature-items">
+                    <div class="feature-item">
+                        <div class="feature-icon-box"><i class="fas fa-check"></i></div>
+                        <div>
+                            <h5>Certified Quality</h5>
+                            <p>ISO-certified components with full compliance to international standards</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-box"><i class="fas fa-user-check"></i></div>
+                        <div>
+                            <h5>Expert Engineers</h5>
+                            <p>Over 1,800 NEPRA & internationally certified solar engineers</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-box"><i class="fas fa-file-invoice"></i></div>
+                        <div>
+                            <h5>Free Consultation</h5>
+                            <p>On-site energy audit and customized system design at no cost</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-box"><i class="fas fa-headset"></i></div>
+                        <div>
+                            <h5>24/7 Support</h5>
+                            <p>Round-the-clock technical support and remote system monitoring</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="section-label">Our Projects</div>
+            <h2 class="section-title">Recent Installations</h2>
+            <p class="section-sub">Explore our portfolio of completed solar projects across Pakistan's commercial and residential sectors.</p>
+            <div class="projects-filter">
+                <button class="filter-btn active">All Projects</button>
+                <button class="filter-btn">Solar Panels</button>
+                <button class="filter-btn">Wind Turbines</button>
+                <button class="filter-btn">Hydropower</button>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700&q=70" alt="Project">
+                    <div class="project-overlay">
+                        <div class="project-cat">Solar Panels</div>
+                        <div class="project-title">Karachi Industrial Estate — 500 KW System</div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="project-action-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="project-action-btn"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1548337138-e87d889cc369?w=700&q=70" alt="Project">
+                    <div class="project-overlay">
+                        <div class="project-cat">Wind Turbines</div>
+                        <div class="project-title">Gharo Wind Farm — 2 MW Installation</div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="project-action-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="project-action-btn"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=70" alt="Project">
+                    <div class="project-overlay">
+                        <div class="project-cat">Hydropower</div>
+                        <div class="project-title">Swat River — Micro Hydro Plant 150 KW</div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="project-action-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="project-action-btn"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=70" alt="Project">
+                    <div class="project-overlay">
+                        <div class="project-cat">Solar Panels</div>
+                        <div class="project-title">DHA Lahore Residential Complex — 200 KW</div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="project-action-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="project-action-btn"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=700&q=70" alt="Project">
+                    <div class="project-overlay">
+                        <div class="project-cat">Energy Storage</div>
+                        <div class="project-title">Islamabad Hospital — Battery Backup 100 KWh</div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="project-action-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="project-action-btn"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1545209463-e2825498edbf?w=700&q=70" alt="Project">
+                    <div class="project-overlay">
+                        <div class="project-cat">Solar Panels</div>
+                        <div class="project-title">Faisalabad Textile Mill — 1 MW Rooftop</div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="project-action-btn"><i class="fas fa-eye"></i></a>
+                        <a href="#" class="project-action-btn"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section" id="quote">
+        <div class="quote-grid">
+            <div class="quote-img">
+                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=900&q=80" alt="Get Quote">
+                <div class="quote-img-overlay"></div>
+            </div>
+            <div class="quote-content">
+                <div class="container">
+                    <div class="section-label">Free Quote</div>
+                    <h2 class="section-title">Get Your System Designed Free</h2>
+                    <p class="section-sub">Fill in your details and our energy consultant will contact you within 24 hours with a custom proposal.</p>
+                    <div class="quote-form">
+                        <div class="form-row">
+                            <input type="text" class="form-input" placeholder="Your Full Name">
+                            <input type="email" class="form-input" placeholder="Email Address">
+                        </div>
+                        <div class="form-row">
+                            <input type="tel" class="form-input" placeholder="Phone Number">
+                            <select class="form-select">
+                                <option value="">Select Service</option>
+                                <option>Residential Solar</option>
+                                <option>Commercial Solar</option>
+                                <option>Wind Energy</option>
+                                <option>Hydropower</option>
+                                <option>Net Metering</option>
+                            </select>
+                        </div>
+                        <textarea class="form-textarea" placeholder="Tell us about your energy requirements (monthly bill, area, etc.)"></textarea>
+                        <div>
+                            <button type="submit" class="btn-accent">Submit Request <i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <div class="section-label">Our Team</div>
+            <h2 class="section-title">The Engineers Behind The Power</h2>
+            <p class="section-sub">Our certified solar engineers and energy consultants bring decades of combined experience to every project.</p>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=70" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <div>
+                            <h4>Ahmad Raza</h4>
+                            <span>Chief Engineer</span>
+                        </div>
+                        <div class="team-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=70" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <div>
+                            <h4>Bilal Khan</h4>
+                            <span>Solar Systems Lead</span>
+                        </div>
+                        <div class="team-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=70" alt="Team Member">
+                    </div>
+                    <div class="team-info">
+                        <div>
+                            <h4>Usman Malik</h4>
+                            <span>Energy Consultant</span>
+                        </div>
+                        <div class="team-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-label">Testimonials</div>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-sub">Real feedback from businesses and homeowners across Pakistan who switched to solar with Solartec.</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">Solartec installed a 100 KW system at our factory. Electricity bill dropped by 80%. Their team was professional and the project was completed ahead of schedule. Highly recommended.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&q=70" alt="">
+                        </div>
+                        <div>
+                            <div class="author-name">Tariq Mahmood</div>
+                            <div class="author-role">Factory Owner, Faisalabad</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">Best investment we've made. Net metering setup was handled perfectly by Solartec. Now we earn from excess power. The whole process was smooth from consultation to installation.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=70" alt="">
+                        </div>
+                        <div>
+                            <div class="author-name">Zafar Iqbal</div>
+                            <div class="author-role">Property Developer, Lahore</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">Residential 10 KW system installed in 3 days. The team explained everything clearly. Load shedding is no longer a problem for our family. After-sales support is excellent.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=70" alt="">
+                        </div>
+                        <div>
+                            <div class="author-name">Hassan Ali</div>
+                            <div class="author-role">Homeowner, Karachi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <a href="#" class="logo">
+                            <div class="logo-icon"><i class="fas fa-solar-panel"></i></div>
+                            <span class="logo-text">Solar<span>tec</span></span>
+                        </a>
+                        <p>Pakistan's leading solar energy company delivering industrial-grade renewable energy solutions since 1999.</p>
+                        <div class="footer-socials">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="footer-heading">Quick Links</div>
+                        <ul class="footer-links">
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#services">Our Services</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#team">Our Team</a></li>
+                            <li><a href="#quote">Get a Quote</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="footer-heading">Contact Us</div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Office 14, Business Hub, I.I. Chundrigar Road, Karachi, Pakistan</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+92 317 572 2268</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@solartec.pk</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="footer-heading">Newsletter</div>
+                        <p style="font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:18px;">Subscribe for solar industry updates, energy tips, and exclusive offers.</p>
+                        <div class="newsletter-input-wrap">
+                            <input type="email" class="newsletter-input" placeholder="Your email address">
+                            <button class="newsletter-btn">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-bottom">
+                <span>&copy; 2025 <a href="#">Solartec Pakistan</a>. All Rights Reserved.</span>
+                <span>Designed for Pakistan's clean energy future.</span>
+            </div>
+        </div>
+    </footer>
+
+<a href="https://wa.me/923175722268" target="_blank" rel="noopener noreferrer" class="wa-float"
+        aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="wa-tooltip">💬 Chat on WhatsApp</span>
+    </a>
+    <!-- BACK TO TOP -->
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <script>
+        // Mobile Nav Toggle
+        function toggleNav() {
+            const nav = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            nav.classList.toggle('open');
+            hamburger.classList.toggle('open');
+        }
+
+        // Close nav when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('navLinks');
+            const hamburger = document.getElementById('hamburger');
+            if (nav.classList.contains('open') && !nav.contains(e.target) && !hamburger.contains(e.target)) {
+                nav.classList.remove('open');
+                hamburger.classList.remove('open');
+            }
+        });
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 400);
+        });
+
+        backToTop.addEventListener('click', e => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth anchor scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', e => {
+                const href = link.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (!target) return;
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById('navLinks').classList.remove('open');
+                document.getElementById('hamburger').classList.remove('open');
+            });
+        });
+
+        // Project filter
+        const projectCards = document.querySelectorAll('.project-card');
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const filter = this.textContent.trim();
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                projectCards.forEach(card => {
+                    const category = card.querySelector('.project-cat').textContent.trim();
+                    const match = filter === 'All Projects' || category === filter;
+                    card.style.display = match ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id], footer[id]');
+            const links = document.querySelectorAll('.nav-links a');
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 80) current = section.id;
+            });
+            links.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+            });
+        });
+
+        // Lazy load images
+        const lazyImages = document.querySelectorAll('img');
+        if ('IntersectionObserver' in window && lazyImages.length) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        if (img.dataset.src) img.src = img.dataset.src;
+                        img.loading = 'lazy';
+                        observer.unobserve(img);
+                    }
+                });
+            }, { rootMargin: '100px' });
+            lazyImages.forEach(img => imageObserver.observe(img));
+        } else {
+            lazyImages.forEach(img => img.loading = 'lazy');
+        }
+
+        // Quote form
+        const quoteForm = document.querySelector('.quote-form');
+        if (quoteForm) {
+            const submitBtn = quoteForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', e => {
+                    e.preventDefault();
+                    const name = quoteForm.querySelector('input[placeholder="Your Full Name"]').value.trim();
+                    const email = quoteForm.querySelector('input[type="email"]').value.trim();
+                    const phone = quoteForm.querySelector('input[type="tel"]').value.trim();
+                    if (!name || !email || !phone) {
+                        return alert('Please fill in your name, email and phone number to submit your request.');
+                    }
+                    alert(`Thank you ${name}! We have received your request and will contact you within 24 hours.`);
+                    quoteForm.reset();
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>
